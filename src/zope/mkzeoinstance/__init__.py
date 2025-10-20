@@ -160,6 +160,16 @@ def usage(msg='', rc=1,
 
 class ZEOInstanceBuilder:
 
+    def create(self, home, params):
+        makedir(home)
+        makedir(home, "etc")
+        makedir(home, "var")
+        makedir(home, "log")
+        makedir(home, "bin")
+        makefile(ZEO_CONF_TEMPLATE, home, "etc", "zeo.conf", **params)
+        makexfile(ZEOCTL_TEMPLATE, home, "bin", "zeoctl", **params)
+        makexfile(RUNZEO_TEMPLATE, home, "bin", "runzeo", **params)
+
     def get_params(self, zodb_home, zdaemon_home, instance_home, address):
         return {
             "package": "zeo",
@@ -170,16 +180,6 @@ class ZEOInstanceBuilder:
             "address": address,
             "python": sys.executable,
             }
-
-    def create(self, home, params):
-        makedir(home)
-        makedir(home, "etc")
-        makedir(home, "var")
-        makedir(home, "log")
-        makedir(home, "bin")
-        makefile(ZEO_CONF_TEMPLATE, home, "etc", "zeo.conf", **params)
-        makexfile(ZEOCTL_TEMPLATE, home, "bin", "zeoctl", **params)
-        makexfile(RUNZEO_TEMPLATE, home, "bin", "runzeo", **params)
 
     def run(self, argv,
             usage=usage, # testing hook
