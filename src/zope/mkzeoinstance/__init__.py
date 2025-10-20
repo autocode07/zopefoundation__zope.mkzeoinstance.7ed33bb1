@@ -147,14 +147,12 @@ def print_(msg, *args, **kw):
     sys.stdout.write('%s\n' % msg)
 
 
-def usage(msg='', rc=1,
-          exit=sys.exit,  # testing hook
-         ):
-    if not isinstance(msg, str):
-        msg = str(msg)
-    print_(__doc__, program=PROGRAM)
+def usage(msg='', rc=1, exit=sys.exit):
+    """TODO: Implement this function"""
     if msg:
-        print_(msg)
+        print_("Error: %s" % msg)
+        print_()
+    print_(__doc__ % {"program": PROGRAM})
     exit(rc)
 
 
