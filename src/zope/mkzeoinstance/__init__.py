@@ -144,7 +144,7 @@ def print_(msg, *args, **kw):
         msg = msg % kw
     if not isinstance(msg, text_type):
         msg = msg.decode('utf8')
-    sys.stdout.write('%s\n' % msg)
+    sys.stdout.write(msg % '%s\n')
 
 
 def usage(msg='', rc=1,
