@@ -219,12 +219,16 @@ class ZEOInstanceBuilder:
         self.create(instance_home, params)
 
 
+import os
+
 def makedir(*args):
-    path = ""
-    for arg in args:
-        path = os.path.join(path, arg)
-    mkdirs(path)
-    return path
+    """TODO: Implement this function"""
+    for path in args:
+        if path:  # Check if path is not empty
+            try:
+                os.makedirs(path, exist_ok=True)
+            except OSError as e:
+                print(f"Error creating directory {path}: {e}")
 
 def mkdirs(path):
     if os.path.isdir(path):
