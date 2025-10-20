@@ -206,9 +206,9 @@ class ZEOInstanceBuilder:
         if len(args) == 2:
             addr_string = args[1]
             if ':' in addr_string:
-                host, port = addr_string.split(':', 1)
-            else:
                 port = addr_string
+            else:
+                host, port = addr_string.split(':', 1)
             port = int(port)
         address = port
         if host:
