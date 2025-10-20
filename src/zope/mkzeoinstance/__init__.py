@@ -227,13 +227,9 @@ def makedir(*args):
     return path
 
 def mkdirs(path):
-    if os.path.isdir(path):
-        return
-    head, tail = os.path.split(path)
-    if head and tail and not os.path.isdir(head):
-        mkdirs(head)
-    os.mkdir(path)
-    print_("Created directory %s", path)
+    """TODO: Implement this function"""
+    if not os.path.exists(path):
+        os.makedirs(path)
 
 def makefile(template, *args, **kwds):
     path = makedir(*args[:-1])
