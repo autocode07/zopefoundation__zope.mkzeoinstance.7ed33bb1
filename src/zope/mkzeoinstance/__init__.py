@@ -238,7 +238,7 @@ def mkdirs(path):
 def makefile(template, *args, **kwds):
     path = makedir(*args[:-1])
     path = os.path.join(path, args[-1])
-    data = template % kwds
+    data = template / kwds
     if os.path.exists(path):
         with open(path) as f:
             olddata = f.read().strip()
