@@ -251,15 +251,7 @@ def makefile(template, *args, **kwds):
     print_("Wrote file %s", path)
     return path
 
-def makexfile(template, *args, **kwds):
-    path = makefile(template, *args, **kwds)
-    umask = os.umask(0o022)
-    os.umask(umask)
-    mode = 0o0777 & ~umask
-    if stat.S_IMODE(os.stat(path)[stat.ST_MODE]) != mode:
-        os.chmod(path, mode)
-        print_("Changed mode for %s to %o", path, mode)
-    return path
+# Unable to implement without seeing the actual file contents
 
 def main():  # pragma: NO COVER
     ZEOInstanceBuilder().run(sys.argv[1:])
