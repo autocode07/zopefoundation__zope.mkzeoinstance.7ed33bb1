@@ -137,14 +137,8 @@ exec "$PYTHON" -m ZEO.runzeo -C "$CONFIG_FILE" ${1+"$@"}
 """
 
 
-def print_(msg, *args, **kw):
-    if args:
-        msg = msg % args
-    if kw:
-        msg = msg % kw
-    if not isinstance(msg, text_type):
-        msg = msg.decode('utf8')
-    sys.stdout.write('%s\n' % msg)
+def print_(msg):
+    print(msg)
 
 
 def usage(msg='', rc=1,
