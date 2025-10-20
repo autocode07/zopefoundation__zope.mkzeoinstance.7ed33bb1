@@ -160,17 +160,6 @@ def usage(msg='', rc=1,
 
 class ZEOInstanceBuilder:
 
-    def get_params(self, zodb_home, zdaemon_home, instance_home, address):
-        return {
-            "package": "zeo",
-            "PACKAGE": "ZEO",
-            "zodb_home": zodb_home,
-            "zdaemon_home": zdaemon_home,
-            "instance_home": instance_home,
-            "address": address,
-            "python": sys.executable,
-            }
-
     def create(self, home, params):
         makedir(home)
         makedir(home, "etc")
