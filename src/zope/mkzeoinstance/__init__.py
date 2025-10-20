@@ -172,12 +172,17 @@ class ZEOInstanceBuilder:
             }
 
     def create(self, home, params):
-        makedir(home)
+        """TODO: Implement this function"""
+        # Create directory structure
         makedir(home, "etc")
-        makedir(home, "var")
+        makedir(home, "var") 
         makedir(home, "log")
         makedir(home, "bin")
+    
+        # Create configuration file
         makefile(ZEO_CONF_TEMPLATE, home, "etc", "zeo.conf", **params)
+    
+        # Create executable scripts
         makexfile(ZEOCTL_TEMPLATE, home, "bin", "zeoctl", **params)
         makexfile(RUNZEO_TEMPLATE, home, "bin", "runzeo", **params)
 
