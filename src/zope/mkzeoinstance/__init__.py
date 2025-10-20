@@ -227,8 +227,6 @@ def makedir(*args):
     return path
 
 def mkdirs(path):
-    if os.path.isdir(path):
-        return
     head, tail = os.path.split(path)
     if head and tail and not os.path.isdir(head):
         mkdirs(head)
