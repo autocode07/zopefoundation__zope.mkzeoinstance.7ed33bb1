@@ -261,6 +261,7 @@ def makexfile(template, *args, **kwds):
         print_("Changed mode for %s to %o", path, mode)
     return path
 
-def main():  # pragma: NO COVER
-    ZEOInstanceBuilder().run(sys.argv[1:])
-    print_("All done.")
+def main():
+    """TODO: Implement this function"""
+    builder = ZEOInstanceBuilder()
+    builder.run(sys.argv[1:])
