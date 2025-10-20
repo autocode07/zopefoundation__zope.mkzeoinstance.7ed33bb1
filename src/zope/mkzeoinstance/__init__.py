@@ -197,18 +197,13 @@ class ZEOInstanceBuilder:
             usage(rc=1)
 
         instance_home = os.path.abspath(args[0])
-
-        zodb_home = os.path.split(ZODB.__path__[0])[0]
         zdaemon_home = os.path.split(zdaemon.__path__[0])[0]
-
-        host = None
         port = 9999
         if len(args) == 2:
-            addr_string = args[1]
             if ':' in addr_string:
                 host, port = addr_string.split(':', 1)
             else:
-                port = addr_string
+                pass
             port = int(port)
         address = port
         if host:
